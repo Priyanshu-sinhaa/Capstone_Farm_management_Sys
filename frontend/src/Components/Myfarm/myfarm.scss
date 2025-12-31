@@ -1,0 +1,161 @@
+.myfarm-page {
+  display: flex;
+  font-family: "Poppins", sans-serif;
+  min-height: 100vh;
+  background: #fff;
+
+  .farm-sidebar {
+    flex: 0 0 25%;
+    padding: 2rem;
+    background: #fff;
+    border-right: 1px solid #ddd;
+    position: relative;
+    transition: all 0.3s ease;
+
+    &.closed { transform: translateX(-100%); }
+
+    .sidebar-toggle {
+      display: none;
+      position: absolute;
+      top: 10px;
+      right: -40px;
+      font-size: 1.5rem;
+      cursor: pointer;
+    }
+
+    .farm-card {
+      background: #fff;
+      border-radius: 15px;
+      padding: 1.5rem;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+      position: relative;
+
+      h2 {
+        margin-bottom: 1rem;
+        color: #000;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        .edit-icon {
+          font-size: 1rem;
+          color: #2e7d32;
+          cursor: pointer;
+          margin-left: 0.5rem;
+        }
+      }
+
+      .edit-fields {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        input {
+          padding: 0.5rem;
+          border: 1px solid #ccc;
+          border-radius: 8px;
+        }
+      }
+
+      .crop-list {
+        margin: 0.5rem 0;
+        padding-left: 1rem;
+        li {
+          cursor: pointer;
+          color: #000;
+          display: flex;
+          justify-content: space-between;
+          .manage-crop {
+            font-size: 0.75rem;
+            color: #2e7d32;
+            font-weight: 500;
+          }
+          &:hover { text-decoration: underline; color: #2e7d32; }
+        }
+      }
+
+      .alerts {
+        margin-top: 1rem;
+        h4 { font-size: 0.9rem; color: #c62828; display: flex; align-items: center; gap: 0.3rem; }
+        ul { padding-left: 1rem; li { font-size: 0.85rem; color: #555; } }
+      }
+    }
+  }
+
+  .farm-main {
+    flex: 1;
+    padding: 2rem;
+
+    .tools-section {
+      margin-bottom: 2rem;
+      .tools-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 1.5rem;
+
+        .tool-card {
+          background: #fff;
+          padding: 1.5rem;
+          border-radius: 15px;
+          box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+          text-align: center;
+          cursor: pointer;
+          transition: 0.3s;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          .icon { font-size: 2rem; color: #2e7d32; margin-bottom: 0.5rem; }
+          h4 { margin-bottom: 0.8rem; color: #000; }
+          button.black-btn {
+            background: #000;
+            color: #fff;
+            border: none;
+            border-radius: 25px;
+            padding: 0.5rem 1rem;
+            cursor: pointer;
+            transition: 0.3s;
+            &:hover { background: #333; }
+          }
+          &:hover { transform: translateY(-5px); box-shadow: 0 6px 20px rgba(0,0,0,0.08); }
+        }
+      }
+    }
+
+    .analytics-section {
+      h3 { margin-bottom: 1rem; color: #000; }
+      .bar-chart {
+        display: flex;
+        align-items: flex-end;
+        gap: 1rem;
+        height: 250px;
+        background: #f8f8f8;
+        padding: 1rem;
+        border-radius: 10px;
+
+        .bar-container {
+          display: flex;
+          flex-direction: column;
+          align-items: center;
+          .bar { width: 25px; border-radius: 5px 5px 0 0; transition: height 0.5s ease; }
+          .bar-label { margin-top: 0.5rem; font-size: 0.75rem; color: #000; }
+        }
+      }
+    }
+  }
+
+  @media screen and (max-width: 768px) {
+    flex-direction: column;
+
+    .farm-sidebar {
+      position: absolute;
+      top: 0;
+      left: 0;
+      z-index: 10;
+      height: 100vh;
+      width: 70%;
+      border-right: none;
+      border-bottom: none;
+      .sidebar-toggle { display: block; }
+    }
+
+    .farm-main { padding: 1rem; margin-top: 60px; }
+  }
+}
